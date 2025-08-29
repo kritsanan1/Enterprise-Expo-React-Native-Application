@@ -3,10 +3,11 @@ import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useTheme } from '@/theme';
 
-interface ButtonProps {
+export interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
-  children: React.ReactNode;
+  title?: string;
+  children?: React.ReactNode;
   onPress?: () => void;
   disabled?: boolean;
   loading?: boolean;
@@ -16,6 +17,7 @@ interface ButtonProps {
 export const Button: React.FC<ButtonProps> = ({
   variant = 'primary',
   size = 'md',
+  title,
   children,
   onPress,
   disabled = false,
@@ -71,7 +73,7 @@ export const Button: React.FC<ButtonProps> = ({
       baseStyle,
       sizeStyles[size],
       variantStyles[variant],
-      fullWidth && { width: '100%' },
+      fullWidth && { width: '100%' as const },
     ];
   };
 
@@ -118,7 +120,7 @@ export const Button: React.FC<ButtonProps> = ({
           style={{ marginRight: theme.spacing.sm }}
         />
       )}
-      <Text style={getTextStyle()}>{children}</Text>
+      <Text style={getTextStyle()}>{title || children}</Text>
     </TouchableOpacity>
   );
 };

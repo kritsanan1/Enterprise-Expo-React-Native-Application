@@ -1,12 +1,12 @@
 
 import { useCallback } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store';
-import { authActions, authSelectors } from '../store';
-import type { LoginCredentials, SignupCredentials } from '../types';
+import { authActions } from '../store';
+import type { LoginCredentials, SignupCredentials } from '../types/auth.types';
 
 export const useAuth = () => {
   const dispatch = useAppDispatch();
-  const { user, isLoading, error } = useAppSelector(authSelectors.selectAuth);
+  const { user, isLoading, error } = useAppSelector((state: any) => state.auth);
 
   const login = useCallback(
     async (credentials: LoginCredentials) => {

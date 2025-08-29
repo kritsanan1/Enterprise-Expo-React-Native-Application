@@ -1,5 +1,10 @@
 
-import 'react-native-gesture-handler/jestSetup';
+// Mock gesture handler if available
+try {
+  require('react-native-gesture-handler/jestSetup');
+} catch (e) {
+  // Module not found, continue without it
+}
 
 // Mock Expo modules
 jest.mock('expo-router', () => ({
@@ -17,5 +22,9 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
 
-// Silence the warning: Animated: `useNativeDriver` is not supported
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+// Mock React Native Reanimated
+jest.mock('react-native-reanimated', () => {
+  const Reanimated = require('react-native-reanimated/mock');
+  Reanimated.default.call = () => {};
+  return Reanimated;
+});

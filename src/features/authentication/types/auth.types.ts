@@ -2,6 +2,7 @@
 export interface User {
   id: string;
   email: string;
+  name?: string;
   firstName: string;
   lastName: string;
   avatar?: string;
@@ -30,8 +31,11 @@ export interface AuthState {
   error: string | null;
 }
 
-export interface LoginResponse {
+export interface AuthResponse {
   user: User;
   token: string;
   refreshToken: string;
 }
+
+// Alias for backwards compatibility
+export type LoginResponse = AuthResponse;

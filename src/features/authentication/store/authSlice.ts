@@ -1,7 +1,7 @@
 
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { authApi } from '../services';
-import type { AuthState, LoginCredentials, SignupCredentials, User } from '../types';
+import type { AuthState, LoginCredentials, SignupCredentials, User } from '../types/auth.types';
 
 const initialState: AuthState = {
   user: null,
@@ -132,4 +132,4 @@ export const authActions = {
   checkAuthStatus,
 };
 
-export const authSlice = authSlice;
+export { authSlice };

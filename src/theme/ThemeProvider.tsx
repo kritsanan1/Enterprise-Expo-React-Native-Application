@@ -2,7 +2,7 @@
 import React, { createContext, useContext } from 'react';
 import { theme, Theme } from './theme';
 
-const ThemeContext = createContext<Theme>(theme);
+export const ThemeContext = createContext<Theme>(theme);
 
 interface ThemeProviderProps {
   children: React.ReactNode;
